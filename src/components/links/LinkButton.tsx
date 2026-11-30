@@ -26,9 +26,11 @@ import {
 //
 // A leading glyph in the title ("🐾 Claude Pets") is split into its own span,
 // spaced from the name. Emoji-presentation glyphs (🐾) ignore CSS color, so
-// only those get a recolor filter; text glyphs (𓁿 ⚑ ♥ …) take the accent
-// color directly — running them through the filter shifted hues on Safari
-// (hue-rotate renders differently there, 𓁿 came out pink).
+// those are painted as a solid silhouette: the glyph itself is transparent
+// and a zero-offset text-shadow in the accent draws its shape. (A recolor
+// filter chain used to do this, but Safari renders hue-rotate differently
+// and left a pink outline around the paws; 𓁿 came out pink the same way.)
+// Text glyphs (𓁿 ⚑ ♥ …) take the accent color directly.
 function splitGlyph(title: string): [string | null, string] {
   const m = title.match(/^([^\p{L}\p{N}]+)\s+(.+)$/u);
   if (!m) return [null, title];
@@ -37,8 +39,8 @@ function splitGlyph(title: string): [string | null, string] {
 
 // Tailwind needs complete class literals (no template interpolation).
 const EMOJI_ACCENT =
-  "[filter:brightness(0)_saturate(100%)_invert(9%)_sepia(96%)_saturate(7481%)_hue-rotate(247deg)_brightness(97%)_contrast(147%)] group-hover:[filter:brightness(0)_invert(1)]";
-const EMOJI_INVERSE = "[filter:brightness(0)_invert(1)]";
+  "text-transparent [text-shadow:0_0_0_var(--color-accent)] group-hover:[text-shadow:0_0_0_var(--color-on-accent)]";
+const EMOJI_INVERSE = "text-transparent [text-shadow:0_0_0_var(--color-on-accent)]";
 
 export function LinkButton({ link }: { link: BioLink }) {
   const isAffiliate = link.category === "affiliate";
