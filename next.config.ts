@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
     return [
       { source: "/crossposter", destination: "https://crossposter-nine.vercel.app", permanent: false },
       { source: "/crossposter/:path*", destination: "https://crossposter-nine.vercel.app/:path*", permanent: false },
+      // Her link in bio moved to Goose Tools (sections, pinned links, links by text, visit and
+      // tap counts). The bio link stays erin-codes.com/links; the query string (utm tags) goes
+      // along. Temporary, so it can come back here without browsers holding on to it.
+      { source: "/links", destination: "https://goosetools.com/@erin.codes", permanent: false },
     ];
   },
 };
